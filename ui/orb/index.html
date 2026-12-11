@@ -64,7 +64,7 @@
       speed: 0.015 + Math.random() * 0.035, // deliberately slow, not hypnotic
       phase: Math.random() * TAU,
       size: 0.22 + Math.random() * 0.2,
-      hue: 45 + Math.random() * 15, // warm yellow-gold
+      hue: i % 3 === 0 ? 38 + Math.random() * 8 : 205 + Math.random() * 15, // Aztec gold and electric blue
     });
   }
 
@@ -100,9 +100,9 @@
       cx - R * 0.3, cy - R * 0.3, R * 0.1,
       cx, cy, R
     );
-    shell.addColorStop(0, 'rgba(30, 30, 34, 1)');
-    shell.addColorStop(0.6, 'rgba(12, 12, 14, 1)');
-    shell.addColorStop(1, 'rgba(4, 4, 6, 1)');
+    shell.addColorStop(0, 'rgba(18, 38, 72, 1)');
+    shell.addColorStop(0.6, 'rgba(8, 18, 42, 1)');
+    shell.addColorStop(1, 'rgba(2, 6, 18, 1)');
     ctx.fillStyle = shell;
     ctx.fillRect(0, 0, w, h);
 
@@ -119,7 +119,7 @@
       const g = ctx.createRadialGradient(px, py, 0, px, py, size);
       g.addColorStop(0, `hsla(${s.hue}, 100%, 65%, ${0.55 + energy * 0.3})`);
       g.addColorStop(0.5, `hsla(${s.hue}, 100%, 50%, ${0.22 + energy * 0.15})`);
-      g.addColorStop(1, 'hsla(45, 100%, 50%, 0)');
+      g.addColorStop(1, `hsla(${s.hue}, 100%, 50%, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(px, py, size, 0, TAU); ctx.fill();
     }
@@ -127,9 +127,9 @@
     // Bright core in the middle
     const coreR = R * (0.2 + energy * 0.25);
     const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-    core.addColorStop(0, `rgba(255, 250, 210, ${0.9 + energy * 0.1})`);
-    core.addColorStop(0.5, `rgba(255, 220, 80, ${0.5 + energy * 0.3})`);
-    core.addColorStop(1, 'rgba(255, 180, 0, 0)');
+    core.addColorStop(0, `rgba(225, 245, 255, ${0.9 + energy * 0.1})`);
+    core.addColorStop(0.5, `rgba(75, 165, 255, ${0.5 + energy * 0.3})`);
+    core.addColorStop(1, 'rgba(198, 142, 55, 0)');
     ctx.fillStyle = core;
     ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, TAU); ctx.fill();
     ctx.restore();
@@ -146,7 +146,7 @@
     ctx.fillRect(0, 0, w, h);
 
     // --- 4. Rim light (fine warm edge around the circle)
-    ctx.strokeStyle = `rgba(255, 210, 90, ${0.25 + energy * 0.25})`;
+    ctx.strokeStyle = `rgba(198, 142, 55, ${0.25 + energy * 0.25})`;
     ctx.lineWidth = Math.max(1, R * 0.008);
     ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, TAU); ctx.stroke();
 
