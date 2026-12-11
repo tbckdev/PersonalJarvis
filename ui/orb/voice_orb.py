@@ -38,12 +38,13 @@ import numpy as np
 from PIL import Image
 
 # --- Palette (identical to the in-app orb) ---------------------------------
-CREST = (250.0, 250.0, 250.0)
-UPPER = (225.0, 225.0, 225.0)
-MID = (197.0, 197.0, 197.0)
-LOWER = (152.0, 152.0, 152.0)
-BASE = (74.0, 74.0, 74.0)
-CLOUD = (248.0, 248.0, 248.0)
+# Sage Programmers — Midnight Blue and Aztec Gold identity.
+CREST = (205.0, 235.0, 255.0)
+UPPER = (75.0, 165.0, 255.0)
+MID = (32.0, 105.0, 205.0)
+LOWER = (198.0, 142.0, 55.0)
+BASE = (8.0, 18.0, 42.0)
+CLOUD = (225.0, 245.0, 255.0)
 
 #: Field resolution. 48² samples is what keeps the whole renderer affordable
 #: next to speech; the sphere gets its softness from the upscale, not from

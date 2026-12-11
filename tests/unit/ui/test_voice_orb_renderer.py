@@ -3,7 +3,7 @@
 Pixel-exactness against the in-app canvas is not something a test can assert
 (different rasterizers), so these pin the properties the overlay depends on: a
 binary silhouette on the exact key colour, a palette that stays in the product's
-ivory/gold range, and per-mode motion that actually differs.
+Sage Programmers blue/gold range, and per-mode motion that actually differs.
 """
 from __future__ import annotations
 
@@ -52,17 +52,24 @@ def test_no_blended_edge_pixels_survive_the_colour_key() -> None:
     assert not magenta_ish.any()
 
 
-def test_palette_stays_in_the_product_range() -> None:
+def test_palette_stays_in_the_sage_blue_gold_range() -> None:
     renderer = VoiceOrbRenderer(size=108, color_key=KEY)
     frame = _frame(renderer, 0.0, "idle")
-    keyed = (frame[..., 0] == 255) & (frame[..., 1] == 0) & (frame[..., 2] == 255)
+
+    keyed = (
+        (frame[..., 0] == 255)
+        & (frame[..., 1] == 0)
+        & (frame[..., 2] == 255)
+    )
     orb = frame[~keyed]
 
     assert orb.size > 0
-    # Warm: red >= green >= blue holds across the whole ivory→amber ramp.
-    assert (orb[:, 0] >= orb[:, 1]).mean() > 0.98
-    assert (orb[:, 1] >= orb[:, 2]).mean() > 0.98
 
+    # Sage Programmers: midnight navy, electric blue,
+    # cobalt blue, icy highlights and Aztec gold.
+    assert (orb[:, 2] > orb[:, 0]).mean() > 0.50
+    assert (orb[:, 2] > orb[:, 1]).mean() > 0.30
+    assert ((orb[:, 0] > orb[:, 2]) & (orb[:, 0] > orb[:, 1])).any()
 
 def test_modes_look_different() -> None:
     listening = VoiceOrbRenderer(size=108, color_key=KEY)
